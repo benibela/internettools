@@ -979,7 +979,7 @@ operator <>(const s: string; const cav: TPCharView): boolean;
 
 {$ifdef FPC_HAS_CPSTRING}
 type
-  TBBStringHelper = Type Helper(TStringHelper) for AnsiString
+  TBBStringHelper = Type Helper({$if declared(TAnsiStringHelper)}TAnsiStringHelper{$else}TStringHelper{$endif}) for AnsiString
     function beginsWith(const s: string): boolean; inline;
     function beginsWithI(const s: string): boolean; inline;
     function endsWith(const s: string): boolean; inline;
